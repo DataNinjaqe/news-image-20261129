@@ -79,7 +79,10 @@ y += 6
 d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
 y += 18
 
-# ---- lead ----
+# ---- lead story ----
+# The day's biggest story gets the full width and the largest headline.
+# The kicker names the theatre, not the country, so the reader knows where
+# before they know who.
 f_kick = font(SANS_B, 16)
 d.text((MX, y), "CONFLICT  ·  STRAIT OF HORMUZ", font=f_kick, fill=RED)
 y += 26
@@ -96,11 +99,15 @@ y = rule(y)
 y += 16
 
 # ---- row 2: two columns ----
+# The two second-tier stories share the width; a vertical rule separates
+# them, and each column's height is independent, so the row's baseline is
+# whichever column runs longer.
 col_w = (CW - 36) // 2
 y2 = y
 f_h3 = font(SERIF_B, 27)
 f_p2 = font(SERIF, 18)
 def col(x, w, kicker, head, body, y0):
+    """Draw one column: red kicker, bold headline, body text; return its end y."""
     yy = y0
     d.text((x, yy), kicker, font=f_kick, fill=RED)
     yy += 25
@@ -122,10 +129,14 @@ y = rule(y)
 y += 16
 
 # ---- row 3: three columns ----
+# The third tier is three shorter stories; headlines shrink a step so three
+# columns fit without crowding, and the same vertical-rule separation as
+# row 2 keeps the grid consistent.
 col3 = (CW - 60) // 3
 f_h3b = font(SERIF_B, 23)
 f_p3 = font(SERIF, 16)
 def col3f(x, w, kicker, head, body, y0):
+    """Draw one of the three narrow columns; return its end y."""
     yy = y0
     d.text((x, yy), kicker, font=f_kick, fill=RED)
     yy += 25
@@ -154,6 +165,8 @@ y = rule(y)
 y += 14
 
 # ---- also ----
+# One-line round-up of the day's other verified stories, kept short so the
+# strip never wraps past three lines at this width.
 d.text((MX, y), "ALSO IN THE NEWS", font=f_kick, fill=BLUE)
 y += 25
 f_also = font(SERIF, 17)
@@ -165,22 +178,26 @@ y = draw_wrapped(
 y += 12
 
 # ---- numbers strip ----
-nums = [("3", "Houthi missiles intercepted over Riyadh"),
-        ("3rd", "tanker to hit a mine in the strait"),
-        ("34", "dead in Ecuador's El Niño floods"),
-        ("1,246", "drones Moscow claims it downed")]
-box_w = (CW - 3 * 24) // 4
+# Four boxed figures, one per lead story, so a reader scanning the page gets
+# the day in numbers. Box width is derived from the column width so the
+# strip always spans the page exactly, whatever the gutter is.
+figures = [("3", "Houthi missiles intercepted over Riyadh"),
+           ("3rd", "tanker to hit a mine in the strait"),
+           ("34", "dead in Ecuador's El Niño floods"),
+           ("1,246", "drones Moscow claims it downed")]
+gutter = 24
+box_w = (CW - 3 * gutter) // 4
 box_h = 92
 top = y
-for i, (n, t) in enumerate(nums):
-    x0 = MX + i * (box_w + 24)
+for i, (figure, caption) in enumerate(figures):
+    x0 = MX + i * (box_w + gutter)
     d.rectangle([x0, top, x0 + box_w, top + box_h], outline=RULE, width=1)
     fn = font(SERIF_B, 28)
-    d.text((x0 + (box_w - text_w(n, fn)) // 2, top + 10), n, font=fn, fill=RED)
+    d.text((x0 + (box_w - text_w(figure, fn)) // 2, top + 10), figure, font=fn, fill=RED)
     ft = font(SANS, 13)
-    lines = wrap(t, ft, box_w - 16)
+    caption_lines = wrap(caption, ft, box_w - 16)
     yy = top + 48
-    for ln in lines:
+    for ln in caption_lines:
         d.text((x0 + (box_w - text_w(ln, ft)) // 2, yy), ln, font=ft, fill=BODY)
         yy += 17
 y = top + box_h + 14

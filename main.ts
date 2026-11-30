@@ -7,9 +7,18 @@
 // Local check: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Then compare: sha256sum out/entry.png entry.png
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const source = new URL('./entry.png', import.meta.url);
+if (!existsSync(source)) {
+  throw new Error('entry.png is missing from the repository root');
+}
+const size = statSync(source).size;
+if (size === 0) {
+  throw new Error('entry.png is empty');
+}
 mkdirSync(outDir, { recursive: true });
-copyFileSync(new URL('./entry.png', import.meta.url), join(outDir, 'entry.png'));
+copyFileSync(source, join(outDir, 'entry.png'));
+console.log(`copied entry.png (${size} bytes) to ${outDir}`);
