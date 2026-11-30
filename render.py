@@ -4,6 +4,15 @@ No Chromium on this machine; layout mirrors the 20261121 image.html spec
 (same masthead, kickers, rules, column structure, palette).
 Deterministic: fixed text, fixed fonts, no timestamps; PNG written with
 PIL defaults so repeated runs are byte-identical.
+
+Layout, top to bottom: a centred masthead with the date; a full-width
+lead story; a two-column row for the second-tier stories; a three-column
+row for the third tier; a one-line round-up of the day's other stories;
+a strip of four boxed figures; and a footer rule with the date. Column
+widths are derived from the page margins, so the grid always spans the
+page exactly. Text is wrapped by measured width, never by character
+count, so a longer headline simply takes another line instead of
+overflowing its column.
 """
 from PIL import Image, ImageDraw, ImageFont
 

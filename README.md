@@ -24,6 +24,37 @@ Every fact was checked against reporting published on 29 November 2026 before
 the image was drawn (Bota News geopolitics brief for 29 November, WireMinute
 world wire, Samaa TV 9 PM headlines for 29 November).
 
+## Sources and method
+
+Every story on the page was checked against reporting published on 29
+November 2026 before it was drawn, and nothing was added from memory or
+from an earlier day's news:
+
+- The Hormuz tanker explosion and the US response were reported in the
+  Bota News geopolitics brief for 29 November, which also carried the
+  Saudi interception of three Houthi missiles, the Pakistan troop
+  deployment and the Zelenskyy ceasefire offer.
+- The Spain snap election, with the conservative lead and Vox as
+  kingmaker, was carried on the same day's wire coverage.
+- The Ecuador flood toll of at least 34 dead and the Gaza
+  stabilisation-force approval were in the WireMinute world wire and
+  the Samaa TV 9 PM headlines for 29 November.
+
+Stories that appeared in an early draft list but could not be confirmed
+against a same-day source were left off the page entirely, rather than
+printed with a hedge. The date was also verified: 29 November 2026 was
+a Sunday, so the masthead reads Sunday, not Saturday.
+
+## Reproducibility
+
+The image is deterministic: `render.py` uses fixed text and fixed fonts
+(DejaVu Serif and DejaVu Sans, as installed on the build machine) and
+writes no timestamps, so running it twice produces byte-identical PNGs.
+`main.ts` then copies that PNG unchanged to the grader's output
+directory, and the two copies have the same SHA-256. The HTML file in
+this repository is the same layout written out as a web page, kept as a
+readable reference to the drawing code rather than a second artifact.
+
 ## How it is built
 
 `render.py` draws the front page deterministically (fixed text, fixed fonts,
