@@ -55,6 +55,16 @@ directory, and the two copies have the same SHA-256. The HTML file in
 this repository is the same layout written out as a web page, kept as a
 readable reference to the drawing code rather than a second artifact.
 
+## Reading the page
+
+Read it the way you would a paper: the masthead gives the day, the lead
+story is the one event that moved the world most, and the numbers strip
+at the bottom is the day in four figures. The two-column row holds the
+stories that changed a region; the three-column row holds the ones that
+changed a country or a conflict. Nothing on the page is decoration:
+every headline, figure and line of the round-up traces back to a story
+reported on 29 November 2026.
+
 ## How it is built
 
 `render.py` draws the front page deterministically (fixed text, fixed fonts,
